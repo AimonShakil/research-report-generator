@@ -264,20 +264,80 @@ export function ChatKitPanel({
   const chatkit = useChatKit({
     api: { getClientSecret },
     theme: {
-      colorScheme: theme,
-      ...getThemeConfig(theme),
-    },
-    startScreen: {
-      greeting: GREETING,
-      prompts: STARTER_PROMPTS,
-    },
-    composer: {
-      placeholder: PLACEHOLDER_INPUT,
-      attachments: {
-        // Enable attachments
-        enabled: true,
+    colorScheme: 'light',
+    radius: 'round',
+    density: 'normal',
+    color: {
+      grayscale: {
+        hue: 90,
+        tint: 8,
+        shade: 3
       },
+      accent: {
+        primary: '#92e298',
+        level: 1
+      }
     },
+    typography: {
+      baseSize: 16,
+      fontFamily: '"OpenAI Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif',
+      fontFamilyMono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace',
+      fontSources: [
+        {
+          family: 'OpenAI Sans',
+          src: 'https://cdn.openai.com/common/fonts/openai-sans/v2/OpenAISans-Regular.woff2',
+          weight: 400,
+          style: 'normal',
+          display: 'swap'
+        }
+      // ...and 7 more font sources
+      ]
+    }
+  },
+  composer: {
+    attachments: {
+      enabled: true,
+      maxCount: 5,
+      maxSize: 10485760
+    },
+    tools: [
+      {
+        id: 'search_docs',
+        label: 'Search docs',
+        shortLabel: 'Docs',
+        placeholderOverride: 'Search documentation',
+        icon: 'book-open',
+        pinned: true
+      }
+      // ...and 1 more tool
+    ],
+    models: [
+      {
+        id: 'gpt-5',
+        label: 'gpt-5',
+        description: 'Balanced intelligence',
+        'default': true
+      }
+      // ...and 3 more models
+    ],
+  },
+  startScreen: {
+    greeting: '',
+    prompts: [
+      {
+        icon: 'globe',
+        label: 'What are you researching today?',
+        prompt: 'What are you researching today?'
+      },
+      {
+        icon: 'agent',
+        label: 'What is our org researching these days?',
+        prompt: 'What is our org researching these days?'
+      }
+      // ...and 4 more prompts
+    ],
+  },
+
     threadItemActions: {
       feedback: false,
     },
